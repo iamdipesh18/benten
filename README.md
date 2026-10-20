@@ -1,70 +1,32 @@
-# Getting Started with Create React App
+# Ben 10 · Omnitrix Alien Database
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An animated fan site covering every era of the original Ben 10 continuity — **Ben 10**, **Alien Force**, **Ultimate Alien** and **Omniverse** — with 60 aliens, an interactive Omnitrix/Ultimatrix dial and show-style transformation sequences.
 
-## Available Scripts
+```bash
+npm install
+npm start      # dev server on http://localhost:3000
+npm run build  # production build in /build
+```
 
-In the project directory, you can run:
+## Features
+- **Era switcher** – each series re-themes the site and swaps the dial's device (Omnitrix, recalibrated Omnitrix, Ultimatrix, Omniverse Omnitrix) and roster.
+- **Interactive dial** – press the core to pop it, twist with drag / scroll wheel / arrow keys, slam to transform. "Random slam" reproduces the classic wrong-alien malfunction.
+- **Transformation FX** – green flash on transform, Ultimatrix *evolve* burst for Ultimate forms, red *timeout* beeps when reverting.
+- **Alien database** – search, filter by series / Ultimate forms, sort by stats; 3D tilt hologram cards.
+- **Dossiers** – species, homeworld, debut episode, abilities, weakness, stat bars and element-themed particles.
+- Synthesised Omnitrix sound effects (toggle in the navbar), reduced-motion support, fully responsive.
+- Easter egg: ↑ ↑ ↓ ↓ ← → ← → B A.
 
-### `npm start`
+## Adding artwork
+Aliens without an `image` show an Omnitrix-style glyph hologram. To add art, drop a square image with a black background into `src/assets/aliens/`, import it in `src/data/aliens.js` and set `image` on that alien.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project layout
+```
+src/
+  data/        aliens.js (roster), series.js (eras + themes)
+  components/  Hero, Series, OmnitrixDial, AlienDatabase, AlienDetailPanel,
+               TransformOverlay, OmnitrixFace (SVG device), AlienPortrait, …
+  lib/sound.js Web Audio bleeps
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Fan project — Ben 10 is a trademark of Cartoon Network. Facts sourced from the [Ben 10 Wiki](https://ben10.fandom.com/).

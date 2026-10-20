@@ -1,0 +1,307 @@
+.dial__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.dial__stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: filter 0.4s;
+}
+
+.dial__stage.is-armed {
+  touch-action: none;
+  cursor: grab;
+}
+
+.dial__stage.is-armed:active { cursor: grabbing; }
+
+.dial__stage:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ambient halo that takes the selected alien's colour */
+.dial__stage::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent) 0%, transparent 65%);
+  transition: background 0.5s;
+}
+
+.dial__bezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle, transparent 54%, color-mix(in srgb, var(--accent) 5%, transparent) 55%, transparent 56%),
+    radial-gradient(circle, transparent 69%, rgba(255, 255, 255, 0.025) 70%, transparent 100%);
+}
+
+.dial__bezel i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 4%;
+  margin-left: -1px;
+  transform-origin: 50% 1250%;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 1px;
+}
+
+.dial__bezel i.is-on {
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+
+.dial__pointer {
+  position: absolute;
+  top: -2%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top: 13px solid var(--c);
+  filter: drop-shadow(0 0 6px var(--c));
+  transition: border-color 0.4s;
+}
+
+.dial__ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dial__icon {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: auto;
+  border-radius: 50%;
+}
+
+.dial__icon .portrait {
+  width: 100%;
+  height: 100%;
+  transition: filter 0.3s;
+}
+
+.dial__icon:hover .portrait { filter: brightness(1.3); }
+
+.dial__icon.is-current .portrait {
+  filter: drop-shadow(0 0 12px var(--c));
+}
+
+.dial__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  margin: -23% 0 0 -23%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 24px var(--glow)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+}
+
+.dial__core > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dial__holo {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, #000) 0%, #000 75%);
+  box-shadow: inset 0 0 30px color-mix(in srgb, var(--accent) 40%, transparent);
+  animation: holo-flicker 4s steps(1) infinite;
+}
+
+.dial__holo .portrait {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes holo-flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 1; }
+  48% { opacity: 0.6; }
+  49% { opacity: 1; }
+  82% { opacity: 0.85; }
+  83% { opacity: 1; }
+}
+
+.dial__core-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  animation: pulse-ring 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.dial__prompt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* ---------- readout ---------- */
+.dial__readout {
+  position: relative;
+  min-height: 420px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+
+.dial__readout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+}
+
+.dial__sample {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.dial__sample em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.dial__name {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--c);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+.dial__name--idle {
+  color: var(--accent);
+  text-shadow: 0 0 24px var(--glow);
+}
+
+.dial__species {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dial__species span { color: var(--c, var(--accent)); }
+
+.dial__power {
+  margin: 16px 0 18px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dial__power::before {
+  content: "◆ ";
+  color: var(--c);
+}
+
+.dial__help {
+  list-style: none;
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+}
+
+kbd {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.dial__controls {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.dial__controls .btn { padding: 0; }
+
+.dial__cancel {
+  align-self: center;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dim);
+  transition: color 0.2s;
+}
+
+.dial__cancel:hover { color: #ff6b6b; }
+
+.dial__extras {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.dial__glitch:hover {
+  color: #ffd54f;
+  animation: glitch-jitter 0.25s steps(2) infinite;
+}
+
+@keyframes glitch-jitter {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-1px, 1px); }
+  100% { transform: translate(1px, -1px); }
+}
+
+@media (max-width: 900px) {
+  .dial__layout { grid-template-columns: 1fr; }
+  .dial__readout { min-height: 0; }
+}

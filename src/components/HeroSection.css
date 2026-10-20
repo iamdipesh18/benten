@@ -1,0 +1,201 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 20px) var(--gutter) 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 60%);
+}
+
+.hero__ghost {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: grayscale(1) brightness(0.9) sepia(1) hue-rotate(50deg) saturate(4);
+}
+
+.hero__bolt {
+  position: absolute;
+  width: 22px;
+  height: 110px;
+  pointer-events: none;
+  animation: bolt-flicker 2.6s linear infinite;
+}
+
+.hero__bolt path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+@keyframes bolt-flicker {
+  0%, 100% { opacity: 0.15; }
+  8% { opacity: 0.8; }
+  10% { opacity: 0.2; }
+  13% { opacity: 0.7; }
+  40% { opacity: 0.25; }
+  70% { opacity: 0.5; }
+}
+
+.hero__kicker {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.8;
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  margin-bottom: clamp(28px, 6vh, 56px);
+  user-select: none;
+}
+
+.hero__ben {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(64px, 13vw, 150px);
+  line-height: 0.9;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  text-shadow:
+    0 0 30px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 90px color-mix(in srgb, var(--accent) 15%, transparent),
+    3px 3px 0 #001a00;
+}
+
+.hero__ten {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 10vw, 112px);
+  aspect-ratio: 1;
+}
+
+.hero__ten i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 60%, #000));
+  box-shadow: 0 0 40px var(--glow), inset 0 -6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.hero__ten b {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 5.6vw, 68px);
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.hero__omni {
+  position: relative;
+  width: clamp(190px, 26vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hero__face {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 22px var(--glow));
+  transition: filter 0.3s;
+}
+
+.hero__omni.is-hover .hero__face {
+  filter: drop-shadow(0 0 46px var(--accent));
+}
+
+.hero__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: pulse-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.5; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+.hero__shadow {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(12px);
+}
+
+.hero__tag {
+  margin-top: clamp(28px, 5vh, 48px);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: 0.35em;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--glow);
+}
+
+.hero__tag span { display: inline-block; }
+
+.hero__hint {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.hero__scroll span {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .hero__ghost, .hero__bolt { display: none; }
+}
